@@ -184,8 +184,8 @@ Buyurtma berilganda ombor qoldig‘i avtomatik kamayadi; bekor qilinsa — qayta
 
 | # | Bosqich | Natija |
 |---|---|---|
-| **0** | Rejalashtirish (hozir) | Ushbu hujjat tasdiqlanadi, ochiq savollarga javob |
-| **1** | Dizayn prototipi | Asosiy ekranlarning interaktiv HTML-maketi (ko‘rib, fikr bildirasiz) |
+| **0** | Rejalashtirish ✅ | Ushbu hujjat tasdiqlanadi, ochiq savollarga javob |
+| **1** | Dizayn prototipi (hozir) | Asosiy ekranlarning interaktiv HTML-maketi (ko‘rib, fikr bildirasiz) |
 | **2** | Frontend asosi | Loyiha sozlamalari, brend tizimi, navigatsiya, barcha sahifalar (sinov ma’lumotlari bilan) |
 | **3** | Backend + baza | Server, PostgreSQL, API, Telegram autentifikatsiya |
 | **4** | Savatcha → Buyurtma | Haqiqiy buyurtma, ombor hisobi, adminlarga bot xabari, mijozga holat xabarlari |
@@ -197,16 +197,26 @@ Har bosqich oxirida siz natijani ko‘rasiz va tasdiqlaysiz, keyin keyingisiga o
 
 ---
 
-## 8. Sizdan kerak bo‘ladigan ma’lumotlar (ochiq savollar)
+## 8. Qabul qilingan qarorlar (mijoz javoblari, 2026-12-05)
 
-1. **Tillar:** faqat o‘zbek (lotin) yoki o‘zbek + rus?
-2. **Yetkazib berish:** faqat Toshkent bo‘ylabmi yoki viloyatlarga ham? Narxi qancha (qat’iy / hudud bo‘yicha / ma’lum summadan yuqori — bepul)?
-3. **Do‘kondan olib ketish:** nechta filial bor, manzillari?
-4. **To‘lov (Payme/Click’gacha):** naqd va karta orqali yetkazilganda to‘lash — to‘g‘rimi?
-5. **Kategoriyalar ro‘yxati:** do‘koningizdagi aniq kategoriyalar.
-6. **O‘lchamlar:** harfli (S–XXL), raqamli (46–58), shim uchun (W30/L32), poyabzal (40–45) — qaysilari ishlatiladi? O‘lchamlar jadvali bormi?
-7. **Mahsulot suratlari:** professional suratlar bormi? (Premium ko‘rinish uchun eng muhim omil.)
-8. **Adminlar:** nechta odam boshqaradi? Buyurtmalar qaysi Telegram guruhiga kelsin?
-9. **Bot:** BotFather’da bot yaratilganmi? (Nomi, masalan, `@mediummenswear_bot`.)
-10. **Mavjud tizim:** ombor hozir biror dasturda yuritiladimi (Excel, 1C, MoySklad, Billz)? Keyinchalik sinxronlash kerak bo‘lishi mumkin.
-11. **Logotip fayli:** vektor ko‘rinishdagi asl fayl bormi?
+| Savol | Qaror |
+|---|---|
+| Tillar | **O‘zbekcha (lotin) + Ruscha**. Til Telegram sozlamasidan avtomatik tanlanadi, Profil’da almashtiriladi |
+| Yetkazib berish | **BTS pochta orqali barcha viloyatlarga**. Checkout’da: viloyat → tuman/shahar → BTS filiali yoki manzil. Admin jo‘natgach BTS trek raqamini kiritadi, mijozga yuboriladi |
+| Olib ketish | **Bor — MEDIUM Yunusobod** filiali |
+| To‘lov (1-versiya) | **Qabul qilganda naqd yoki karta**. Payme/Click — 7-bosqichda |
+| O‘lchamlar | Kiyim: **M, L, XL, 2XL, 3XL, 4XL**; poyabzal: **39–44** |
+| Mahsulot suratlari | Bor (professional suratlar) |
+| Bot | Hali yaratilmagan — 6-bosqichda BotFather’da birga yaratamiz |
+| Ombor dasturi | Yo‘q — ombor to‘liq shu tizimdagi admin panelda yuritiladi |
+| Logotip | Faqat rasm ko‘rinishida. Undan shaffof fonli oq va jigarrang variantlar tayyorlandi: `assets/logo-wordmark-white.png`, `assets/logo-wordmark-brown.png`. Keyinroq vektor (SVG) variant chiziladi |
+
+**Buyurtma holatlari (BTS hisobga olingan):** `Yangi` → `Tasdiqlandi` → `Tayyorlanmoqda` → `BTS’ga topshirildi` (yoki olib ketishda `Olib ketishga tayyor`) → `Yetkazildi` / `Bekor qilindi`.
+
+### Hali aniqlanadigan narsalar
+1. BTS yetkazish narxini kim to‘laydi — mijozmi (BTS tarifi bo‘yicha), do‘konmi, yoki ma’lum summadan yuqori buyurtmalarga bepulmi?
+2. MEDIUM Yunusobod filialining aniq manzili, mo‘ljali va ish vaqti.
+3. Aniq kategoriyalar ro‘yxati.
+
+## 9. Dizayn maketi
+1-bosqich maketi (6 ta ekran: bosh sahifa, mahsulot, savatcha, buyurtma berish, buyurtma holati, admin panel): https://claude.ai/artifact/DLsEHkjZfqZdkfokaMtW5K

@@ -1,6 +1,7 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import multipart from '@fastify/multipart';
+import rateLimit from '@fastify/rate-limit';
 import fastifyStatic from '@fastify/static';
 import { mkdirSync } from 'node:fs';
 import { UPLOAD_DIR } from './services/storage.js';
@@ -12,7 +13,7 @@ import { orderRoutes } from './routes/orders.js';
 import { meRoutes } from './routes/me.js';
 
 export async function buildApp(opts: { logger?: boolean } = {}) {
-  const app = Fastify({ logger: opts.logger ?? true, bodyLimit: 256 * 1024 });
+  const app = Fastify({ logger: opts.logger ?? true, bodyLimit: 256 * 1024, trustProxy: true });
 
   await app.register(cors, {
     origin: env.corsOrigins.length ? env.corsOrigins : true,
@@ -20,6 +21,8 @@ export async function buildApp(opts: { logger?: boolean } = {}) {
     allowedHeaders: ['Content-Type', 'Authorization', 'x-dev-user-id'],
   });
 
+  // Bitta manzildan daqiqasiga 300 tadan ortiq so'rov — himoya
+  await app.register(rateLimit, { max: 300, timeWindow: '1 minute' });
   await app.register(multipart);
   mkdirSync(UPLOAD_DIR, { recursive: true });
   await app.register(fastifyStatic, { root: UPLOAD_DIR, prefix: '/uploads/', maxAge: '30d', immutable: true });

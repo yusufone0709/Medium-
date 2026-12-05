@@ -1,5 +1,7 @@
-// Boshlang'ich ma'lumotlar: kategoriyalar, namuna mahsulotlar, bannerlar, do'kon sozlamalari.
-// Ishga tushirish: npm run db:seed   (qayta ishga tushirsa ham xavfsiz)
+// Boshlang'ich ma'lumotlar: kategoriyalar, bannerlar, do'kon sozlamalari (+ ixtiyoriy namuna mahsulotlar).
+// Server har ishga tushganda chaqiriladi, lekin FAQAT baza bo'sh bo'lsa (birinchi marta) ishlaydi —
+// admin o'chirgan narsalar qayta paydo bo'lmaydi.
+// Namuna mahsulotlar: SEED_DEMO=1. Bo'sh bo'lmagan bazaga majburan: SEED_FORCE=1.
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
@@ -60,11 +62,15 @@ const banners = [
 ];
 
 async function main() {
+  if ((await prisma.category.count()) > 0 && process.env.SEED_FORCE !== '1') {
+    console.log('Seed: baza bo‘sh emas — o‘tkazib yuborildi');
+    return;
+  }
   for (const [i, c] of categories.entries()) {
     await prisma.category.upsert({ where: { id: c.id }, create: { ...c, sort: i }, update: {} });
   }
 
-  for (const [i, { colors, ...p }] of products.entries()) {
+  for (const [i, { colors, ...p }] of process.env.SEED_DEMO === '1' ? products.entries() : []) {
     if (await prisma.product.findUnique({ where: { id: p.id } })) continue; // mavjudini o'zgartirmaymiz
     await prisma.product.create({
       data: {

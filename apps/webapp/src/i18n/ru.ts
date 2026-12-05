@@ -83,6 +83,7 @@ export const ru: Dict = {
   'checkout.errDistrict': 'Введите район или город',
   'checkout.errBranch': 'Введите отделение BTS или адрес',
   'checkout.errStock': 'Некоторых товаров уже нет в наличии. Проверьте корзину',
+  'checkout.errTelegram': 'Чтобы оформить заказ, откройте магазин через Telegram-бота',
   'checkout.errNetwork': 'Произошла ошибка. Попробуйте ещё раз',
 
   'success.title': 'Ваш заказ принят',

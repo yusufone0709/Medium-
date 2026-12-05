@@ -92,7 +92,13 @@ export default function Checkout() {
     } catch (e) {
       haptic.error();
       setSending(false);
-      toast(e instanceof ApiError && e.code === 'OUT_OF_STOCK' ? t('checkout.errStock') : t('checkout.errNetwork'));
+      toast(
+        e instanceof ApiError && e.code === 'OUT_OF_STOCK'
+          ? t('checkout.errStock')
+          : e instanceof ApiError && e.status === 401
+            ? t('checkout.errTelegram')
+            : t('checkout.errNetwork'),
+      );
       if (e instanceof ApiError && e.code === 'OUT_OF_STOCK') navigate('/cart');
     }
   };

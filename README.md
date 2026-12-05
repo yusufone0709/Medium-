@@ -48,5 +48,5 @@ npm run dev                                      # serversiz, sinov ma’lumotla
 - ✅ Xavfsizlik: Telegram initData imzosi tekshiriladi, narx faqat bazadan olinadi, oxirgi donani ikki kishi ololmaydi
 - ✅ Telegram bot: yangi buyurtma adminlar guruhiga tugmalar bilan keladi, holat o‘zgarsa mijozga xabar boradi, BTS trek raqami, bekor qilinganda ombor tiklanadi — sozlash: [docs/02-BOT-SOZLASH.md](docs/02-BOT-SOZLASH.md)
 - ✅ Admin panel (Profil → Admin panel, faqat adminlarga ko‘rinadi): buyurtmalar va holatlar, mahsulot qo‘shish/tahrirlash (rasm yuklash bilan), ombor, kategoriyalar, bannerlar, do‘kon sozlamalari
-- ✅ Bepul ishga tushirishga tayyor: Neon (baza) + Render (server va bot, webhook) + Vercel — qo‘llanma: [docs/03-ISHGA-TUSHIRISH.md](docs/03-ISHGA-TUSHIRISH.md). Rasmlar bazada saqlanadi
+- ✅ Vercel'da bepul ishga tushirishga tayyor (server serverless funksiya, bot webhook, Neon baza, rasmlar bazada) — qo‘llanma: [docs/03-ISHGA-TUSHIRISH.md](docs/03-ISHGA-TUSHIRISH.md). Muqobil: server Render'da — [docs/04-RENDER-VARIANTI.md](docs/04-RENDER-VARIANTI.md)
 - ⏳ Keyin (7): Payme va Click to‘lovlari

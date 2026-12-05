@@ -137,7 +137,7 @@ Tanlov mezonlari: ishonchli, keng tarqalgan (keyin boshqa dasturchi ham oson dav
 | Ma’lumotlar bazasi | **PostgreSQL** + Prisma ORM | Haqiqiy, ishonchli relyatsion baza; ombor va buyurtmalar uchun ideal |
 | Telegram bot | **grammY** | Mini App’ni ochish, admin guruhiga xabar, mijozga holat xabarlari |
 | Rasmlar | Cloudflare R2 (yoki Cloudinary) | Arzon, tez, rasmlarni avtomatik kichraytirish |
-| Hosting | Boshida bepul: Vercel (Mini App) + Render (server va bot) + Neon (baza); keyin Render pullik tarifi | Boshida $0, keyin ~$7/oy |
+| Hosting | Boshida bepul: hammasi Vercel'da (Mini App + server/bot + Neon baza); savdo boshlanganda Vercel Pro yoki server Render'ga | Boshida $0, keyin ~$7–20/oy |
 | To‘lovlar (keyin) | Payme Merchant API, Click Merchant API | Backend’da alohida “to‘lov moduli” sifatida tayyorlab qo‘yiladi |
 
 **Xavfsizlik:** har bir so‘rovda Telegram `initData` imzosi server tomonida tekshiriladi — boshqa odam birovning nomidan buyurtma bera olmaydi yoki admin panelga kira olmaydi.

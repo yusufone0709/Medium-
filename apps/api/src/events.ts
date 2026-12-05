@@ -1,21 +1,26 @@
-// Ichki hodisalar. 4-bosqichda Telegram bot shu hodisalarga obuna bo'lib,
-// adminlarga va mijozga xabar yuboradi.
-import { EventEmitter } from 'node:events';
+// Ichki hodisalar: Telegram bot shu hodisalarga obuna bo'lib, adminlarga va mijozga xabar yuboradi.
+// emitEvent barcha ishlovchilar tugashini kutadi — serverless (Vercel) muhitida javob qaytgach
+// jarayon to'xtatilishi mumkin, shuning uchun xabarlar javobdan oldin yuborilishi kerak.
 
 export interface AppEvents {
   'order.created': { orderId: number };
   'order.status': { orderId: number; status: string };
 }
 
-class TypedEmitter extends EventEmitter {
-  emitEvent<K extends keyof AppEvents>(name: K, payload: AppEvents[K]) {
-    return this.emit(name, payload);
+type Handler<K extends keyof AppEvents> = (p: AppEvents[K]) => void | Promise<void>;
+
+class Events {
+  private handlers: { [K in keyof AppEvents]?: Handler<K>[] } = {};
+
+  onEvent<K extends keyof AppEvents>(name: K, fn: Handler<K>) {
+    ((this.handlers[name] ??= []) as Handler<K>[]).push(fn);
   }
-  onEvent<K extends keyof AppEvents>(name: K, fn: (p: AppEvents[K]) => void | Promise<void>) {
-    return this.on(name, (p) => {
-      Promise.resolve(fn(p)).catch((e) => console.error(`[event ${name}]`, e));
-    });
+
+  /** Xatolar yutiladi (logga yoziladi) — buyurtmaga ta'sir qilmaydi */
+  async emitEvent<K extends keyof AppEvents>(name: K, payload: AppEvents[K]) {
+    const list = (this.handlers[name] ?? []) as Handler<K>[];
+    await Promise.all(list.map((fn) => Promise.resolve().then(() => fn(payload)).catch((e) => console.error(`[event ${name}]`, e))));
   }
 }
 
-export const events = new TypedEmitter();
+export const events = new Events();

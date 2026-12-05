@@ -95,7 +95,7 @@ export async function orderRoutes(app: FastifyInstance) {
       });
 
       await prisma.user.update({ where: { id: user.id }, data: { phone: body.customer.phone } });
-      events.emitEvent('order.created', { orderId: order.id });
+      await events.emitEvent('order.created', { orderId: order.id });
       return reply.code(201).send(S.order(order));
     } catch (e) {
       if (e instanceof StockError) return reply.code(409).send({ error: 'OUT_OF_STOCK', items: e.items });

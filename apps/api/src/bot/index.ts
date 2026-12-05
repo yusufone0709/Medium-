@@ -168,12 +168,17 @@ export const WEBHOOK_PATH = '/telegram/webhook';
 /** Webhook so'rovlari haqiqatan Telegram'dan kelganini tekshirish uchun maxfiy kalit (tokendan hosil qilinadi) */
 export const webhookSecret = (token: string) => createHash('sha256').update('medium-webhook:' + token).digest('hex').slice(0, 48);
 
-/** Botni tayyorlaydi (hali ishga tushirmaydi) */
-export async function setupBot() {
+/** Botni yaratadi va buyurtma hodisalariga ulaydi (Telegram sozlamalarini o'zgartirmaydi) */
+export async function createAppBot() {
   if (!env.botToken) return null;
   const bot = createBot(env.botToken);
   attachBotEvents(bot);
   await bot.init();
+  return bot;
+}
+
+/** Telegram'dagi bot sozlamalari: "Do'kon" menyu tugmasi va buyruqlar ro'yxati */
+export async function configureTelegram(bot: Bot) {
   if (env.webappUrl) {
     // Chat pastidagi "Do'kon" menyu tugmasi
     await bot.api
@@ -181,6 +186,12 @@ export async function setupBot() {
       .catch((e) => console.warn('[bot] menu button', e.description ?? e));
   }
   await bot.api.setMyCommands([{ command: 'start', description: 'Do‘konni ochish / Открыть магазин' }]).catch(() => {});
+}
+
+/** Botni tayyorlaydi (hali ishga tushirmaydi) */
+export async function setupBot() {
+  const bot = await createAppBot();
+  if (bot) await configureTelegram(bot);
   return bot;
 }
 

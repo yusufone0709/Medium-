@@ -55,6 +55,6 @@ export async function changeOrderStatus(
     });
   });
 
-  events.emitEvent('order.status', { orderId: order.id, status: order.status });
+  await events.emitEvent('order.status', { orderId: order.id, status: order.status });
   return order;
 }

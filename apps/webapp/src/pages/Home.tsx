@@ -1,8 +1,7 @@
 import { Search } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { getCategories, getProducts } from '../data/api';
-import { banners } from '../data/banners';
+import { getBanners, getCategories, getProducts } from '../data/api';
 import { Logo } from '../components/Logo';
 import { ProductGrid } from '../components/ProductCard';
 import { discountPercent } from '../components/Price';
@@ -16,6 +15,7 @@ export default function Home() {
   const navigate = useNavigate();
   const [slide, setSlide] = useState(0);
   const cats = useAsync(getCategories, []);
+  const banners = useAsync(getBanners, []).data ?? [];
   const fresh = useAsync(() => getProducts({ sort: 'new' }), []);
   const sale = useAsync(() => getProducts({ sale: true }), []);
   const maxOff = Math.max(0, ...(sale.data ?? []).map((p) => discountPercent(p.price, p.oldPrice)));

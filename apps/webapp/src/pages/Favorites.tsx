@@ -9,7 +9,7 @@ import { useFavorites } from '../store/favorites';
 export default function Favorites() {
   const { t } = useT();
   const ids = useFavorites((s) => s.ids);
-  const all = useAsync(() => getProducts(), []);
+  const all = useAsync(() => getProducts({ ids }), [ids.join(',')]);
   const list = ids.map((id) => all.data?.find((p) => p.id === id)).filter((p) => !!p);
   return (
     <div className="pb-6">

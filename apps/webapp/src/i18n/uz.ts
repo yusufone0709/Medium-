@@ -80,6 +80,8 @@ export const uz = {
   'checkout.errRegion': 'Viloyatni tanlang',
   'checkout.errDistrict': 'Tuman yoki shaharni kiriting',
   'checkout.errBranch': 'BTS filiali yoki manzilni kiriting',
+  'checkout.errStock': 'Ba’zi mahsulotlar omborda qolmadi. Savatchani tekshiring',
+  'checkout.errNetwork': 'Xatolik yuz berdi. Qaytadan urinib ko‘ring',
 
   'success.title': 'Buyurtmangiz qabul qilindi',
   'success.sub': 'Tez orada operatorimiz siz bilan bog‘lanadi',

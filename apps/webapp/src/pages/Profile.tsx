@@ -1,7 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { getMyOrders } from '../data/api';
-import { SHOP } from '../config';
+import { getMyOrders, getShop } from '../data/api';
 import { useLang, useT, type Lang } from '../i18n';
 import { formatDate, formatPrice } from '../lib/format';
 import { haptic, telegramUser } from '../lib/telegram';
@@ -14,6 +13,7 @@ export default function Profile() {
   const user = telegramUser();
   const saved = useCustomer();
   const orders = useAsync(getMyOrders, []);
+  const shop = useAsync(getShop, []).data;
   const name = [user?.first_name, user?.last_name].filter(Boolean).join(' ') || saved.name || t('profile.guest');
 
   return (
@@ -60,8 +60,12 @@ export default function Profile() {
       <h2 className="px-4 pt-7 pb-2 text-xs font-semibold tracking-[0.18em] text-muted uppercase">{t('profile.about')}</h2>
       <div className="flex flex-col gap-3 px-4 text-[13px] leading-relaxed">
         <p className="text-body">{t('profile.aboutText')}</p>
-        <div><span className="text-muted">{t('profile.address')}: </span>{L(SHOP.pickupPoint)}, {L(SHOP.address)}</div>
-        <div><span className="text-muted">{t('profile.contact')}: </span>{SHOP.phone}</div>
+        {shop && (
+          <>
+            <div><span className="text-muted">{t('profile.address')}: </span>{L(shop.pickupPoint)}, {L(shop.address)}</div>
+            <div><span className="text-muted">{t('profile.contact')}: </span>{shop.phone}</div>
+          </>
+        )}
       </div>
     </div>
   );

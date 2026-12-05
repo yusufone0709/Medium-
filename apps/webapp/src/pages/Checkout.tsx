@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { createOrder } from '../data/api';
+import { ApiError, createOrder, getShop } from '../data/api';
 import { REGIONS } from '../data/regions';
 import type { DeliveryType } from '../data/types';
 import { PageHeader } from '../components/PageHeader';
@@ -10,9 +10,9 @@ import { useT } from '../i18n';
 import { formatPrice } from '../lib/format';
 import { haptic, isTelegram, requestPhone, telegramUser } from '../lib/telegram';
 import { useCartView } from '../lib/useCartView';
+import { useAsync } from '../lib/useAsync';
 import { useCart } from '../store/cart';
 import { useCustomer } from '../store/customer';
-import { SHOP } from '../config';
 
 const inputCls = 'h-11.5 rounded-md border px-3.5 text-sm text-ink outline-none focus:border-brand bg-white';
 
@@ -38,7 +38,8 @@ function formatPhone(v: string) {
 export default function Checkout() {
   const { t, L, lang } = useT();
   const navigate = useNavigate();
-  const { rows, total, count, loading } = useCartView();
+  const { rows, total, count, orderLines, loading } = useCartView();
+  const shop = useAsync(getShop, []).data;
   const clear = useCart((s) => s.clear);
   const saved = useCustomer();
   const tgUser = telegramUser();
@@ -82,15 +83,17 @@ export default function Checkout() {
         delivery: type === 'bts' ? { type, region, district: district.trim(), branch: branch.trim() } : { type },
         payment: 'on_receive',
         comment: comment.trim() || undefined,
-        items: rows.map((r) => r.item),
+        items: orderLines,
       });
       saved.save({ name: name.trim(), phone, region, district: district.trim(), branch: branch.trim() });
       clear();
       haptic.success();
       navigate(`/order/${order.id}?new=1`, { replace: true });
-    } catch {
+    } catch (e) {
       haptic.error();
       setSending(false);
+      toast(e instanceof ApiError && e.code === 'OUT_OF_STOCK' ? t('checkout.errStock') : t('checkout.errNetwork'));
+      if (e instanceof ApiError && e.code === 'OUT_OF_STOCK') navigate('/cart');
     }
   };
 
@@ -150,9 +153,9 @@ export default function Checkout() {
           </>
         ) : (
           <div className="rounded-md bg-soft px-3.5 py-3 text-[13px] leading-relaxed">
-            {L(SHOP.pickupPoint)}
+            {shop && L(shop.pickupPoint)}
             <br />
-            <span className="text-muted">{L(SHOP.address)} · {L(SHOP.hours)}</span>
+            {shop && <span className="text-muted">{L(shop.address)} · {L(shop.hours)}</span>}
             <br />
             <span className="text-muted">{t('checkout.pickupNote')}</span>
           </div>

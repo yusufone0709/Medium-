@@ -58,10 +58,24 @@ export interface Order {
   total: number;
 }
 
+export interface NewOrderLine {
+  productId: string;
+  colorId: string;
+  size: string;
+  qty: number;
+}
+
 export interface NewOrder {
   customer: Order['customer'];
   delivery: Order['delivery'];
   payment: PaymentType;
   comment?: string;
-  items: OrderItem[];
+  items: NewOrderLine[];
+}
+
+export interface ShopInfo {
+  pickupPoint: { uz: string; ru: string };
+  address: { uz: string; ru: string };
+  hours: { uz: string; ru: string };
+  phone: string;
 }

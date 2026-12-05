@@ -11,10 +11,12 @@ export const env = {
   get adminChatId() { return process.env.ADMIN_CHAT_ID ?? ''; },
   /** Mini App manzili (https://...), bot tugmalari uchun */
   get webappUrl() { return (process.env.WEBAPP_URL ?? '').replace(/\/$/, ''); },
-  /** Serverning ochiq manzili (https://...). Berilsa bot webhook rejimida ishlaydi. Render (RENDER_EXTERNAL_URL) va Vercel (VERCEL_PROJECT_PRODUCTION_URL) o'zi beradi. */
+  /** Serverning ochiq manzili (https://...). Berilsa bot webhook rejimida ishlaydi. Render, Railway va Vercel o'zi beradi. */
   get publicUrl() {
     const vercel = process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL;
-    return (process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || (vercel ? `https://${vercel}` : '')).replace(/\/$/, '');
+    const railway = process.env.RAILWAY_PUBLIC_DOMAIN;
+    const host = vercel || railway;
+    return (process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || (host ? `https://${host}` : '')).replace(/\/$/, '');
   },
   get corsOrigins() { return list(process.env.CORS_ORIGINS); },
   /** Telegram'siz sinov rejimi. Ishlab chiqarishda (production) hech qachon yoqilmaydi. */

@@ -137,6 +137,6 @@ Sinov ro‘yxati:
 
 Vercel qoidasiga ko‘ra, savdo boshlanganda bepul tarifdan chiqish kerak. Mahsulotlar, rasmlar va buyurtmalar **Neon bazasida qoladi**, ularni qayta kiritish shart emas. Ikki yo‘l bor:
 - **Vercel Pro** — oyiga taxminan $20. Hech narsa ko‘chirilmaydi, faqat tarif almashtiriladi.
-- **Arzonroq yo‘l:** serverni Render'ning *Starter* tarifiga ko‘chirish, oyiga taxminan $7. Do‘kon sahifalari Vercel'da qoladi. Bu ishni birga qilamiz. Qo‘llanma: [04-RENDER-VARIANTI.md](04-RENDER-VARIANTI.md).
+- **Arzonroq yo‘l:** serverni **Railway**'ga ko‘chirish (*Hobby*, oyiga taxminan $5). Do‘kon sahifalari Vercel'da qoladi. Qo‘llanma: [05-RAILWAY.md](05-RAILWAY.md). Yana bir variant — Render, oyiga taxminan $7: [04-RENDER-VARIANTI.md](04-RENDER-VARIANTI.md).
 
 Kod GitHub'da yangilansa, Vercel saytni **avtomatik** yangilaydi.

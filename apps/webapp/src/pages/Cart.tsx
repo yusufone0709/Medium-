@@ -1,5 +1,6 @@
 import { Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { img } from '../data/api';
 import { MainButton } from '../components/telegramButtons';
 import { Empty, OutlineLink, Spinner } from '../components/ui';
 import { useT } from '../i18n';
@@ -38,7 +39,7 @@ export default function Cart() {
               return (
                 <div key={`${r.productId}|${r.colorId}|${r.size}`} className="flex gap-3.5 border-b border-line py-4">
                   <Link to={`/product/${r.productId}`} className="h-32 w-24 flex-none overflow-hidden rounded bg-soft">
-                    <img src={r.item.image} alt="" className="size-full object-cover" />
+                    <img src={img(r.item.image)} alt="" className="size-full object-cover" />
                   </Link>
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <div className="flex justify-between gap-2">

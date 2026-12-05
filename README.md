@@ -47,4 +47,5 @@ npm run dev                                      # serversiz, sinov ma’lumotla
 - ✅ Server va PostgreSQL baza: katalog, buyurtmalar, ombor hisobi (rang × o‘lcham)
 - ✅ Xavfsizlik: Telegram initData imzosi tekshiriladi, narx faqat bazadan olinadi, oxirgi donani ikki kishi ololmaydi
 - ✅ Telegram bot: yangi buyurtma adminlar guruhiga tugmalar bilan keladi, holat o‘zgarsa mijozga xabar boradi, BTS trek raqami, bekor qilinganda ombor tiklanadi — sozlash: [docs/02-BOT-SOZLASH.md](docs/02-BOT-SOZLASH.md)
-- ⏳ Keyingi bosqich (5): admin panel — mahsulot, narx, ombor, buyurtmalar va bannerlarni boshqarish
+- ✅ Admin panel (Profil → Admin panel, faqat adminlarga ko‘rinadi): buyurtmalar va holatlar, mahsulot qo‘shish/tahrirlash (rasm yuklash bilan), ombor, kategoriyalar, bannerlar, do‘kon sozlamalari
+- ⏳ Keyingi bosqich (6): ishga tushirish — hosting, bot yaratish, haqiqiy mahsulotlarni kiritish

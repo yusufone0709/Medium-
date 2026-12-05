@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { getMyOrders, getShop } from '../data/api';
+import { getMe, getMyOrders, getShop } from '../data/api';
 import { useLang, useT, type Lang } from '../i18n';
 import { formatDate, formatPrice } from '../lib/format';
 import { haptic, telegramUser } from '../lib/telegram';
@@ -14,6 +14,7 @@ export default function Profile() {
   const saved = useCustomer();
   const orders = useAsync(getMyOrders, []);
   const shop = useAsync(getShop, []).data;
+  const me = useAsync(getMe, []).data;
   const name = [user?.first_name, user?.last_name].filter(Boolean).join(' ') || saved.name || t('profile.guest');
 
   return (
@@ -25,6 +26,13 @@ export default function Profile() {
           <span className="text-xs text-muted">{saved.phone || (user?.username ? '@' + user.username : '')}</span>
         </div>
       </div>
+
+      {me?.isAdmin && (
+        <Link to="/admin" className="mx-4 mt-5 flex h-12 items-center justify-between rounded-md bg-brand px-4 text-[13px] font-semibold tracking-wider text-white uppercase">
+          Admin panel
+          <ChevronRight size={18} />
+        </Link>
+      )}
 
       <h2 className="px-4 pt-6 pb-2 text-xs font-semibold tracking-[0.18em] text-muted uppercase">{t('profile.orders')}</h2>
       <div className="px-4">

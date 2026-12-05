@@ -1,6 +1,6 @@
 import { Check, Package } from 'lucide-react';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { getOrder } from '../data/api';
+import { getOrder, img } from '../data/api';
 import type { Order, OrderStatus } from '../data/types';
 import { Logo } from '../components/Logo';
 import { PageHeader } from '../components/PageHeader';
@@ -80,7 +80,7 @@ export default function OrderPage() {
         <h2 className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">{t('order.details')}</h2>
         {o.items.map((it, i) => (
           <div key={i} className="flex items-center gap-3">
-            <img src={it.image} alt="" className="h-16 w-12 flex-none rounded bg-soft object-cover" />
+            <img src={img(it.image)} alt="" className="h-16 w-12 flex-none rounded bg-soft object-cover" />
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="truncate text-[13px]">{L(it.name)}</span>
               <span className="text-xs text-muted">{L(it.colorName)} · {it.size} · ×{it.qty}</span>

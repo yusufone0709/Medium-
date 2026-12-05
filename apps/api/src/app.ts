@@ -1,5 +1,10 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
+import multipart from '@fastify/multipart';
+import fastifyStatic from '@fastify/static';
+import { mkdirSync } from 'node:fs';
+import { UPLOAD_DIR } from './services/storage.js';
+import { adminRoutes } from './routes/admin/index.js';
 import { ZodError } from 'zod';
 import { env } from './env.js';
 import { catalogRoutes } from './routes/catalog.js';
@@ -15,6 +20,10 @@ export async function buildApp(opts: { logger?: boolean } = {}) {
     allowedHeaders: ['Content-Type', 'Authorization', 'x-dev-user-id'],
   });
 
+  await app.register(multipart);
+  mkdirSync(UPLOAD_DIR, { recursive: true });
+  await app.register(fastifyStatic, { root: UPLOAD_DIR, prefix: '/uploads/', maxAge: '30d', immutable: true });
+
   app.setErrorHandler((err, _req, reply) => {
     if (err instanceof ZodError) return reply.code(400).send({ error: 'VALIDATION', issues: err.issues });
     app.log.error(err);
@@ -26,5 +35,6 @@ export async function buildApp(opts: { logger?: boolean } = {}) {
   await app.register(catalogRoutes, { prefix: '/api' });
   await app.register(orderRoutes, { prefix: '/api' });
   await app.register(meRoutes, { prefix: '/api' });
+  await app.register(adminRoutes, { prefix: '/api/admin' });
   return app;
 }

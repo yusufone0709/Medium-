@@ -188,7 +188,7 @@ Buyurtma berilganda ombor qoldig‘i avtomatik kamayadi; bekor qilinsa — qayta
 | **2** | Frontend asosi ✅ (sinov ma’lumotlari bilan) | Loyiha sozlamalari, brend tizimi, navigatsiya, barcha sahifalar (sinov ma’lumotlari bilan) |
 | **3** | Backend + baza ✅ | Server, PostgreSQL, API, Telegram autentifikatsiya |
 | **4** | Savatcha → Buyurtma ✅ | Haqiqiy buyurtma, ombor hisobi, adminlarga bot xabari, mijozga holat xabarlari |
-| **5** | Admin panel | Mahsulot/ombor/buyurtma/banner boshqaruvi, rasm yuklash |
+| **5** | Admin panel ✅ | Mahsulot/ombor/buyurtma/banner boshqaruvi, rasm yuklash |
 | **6** | Ishga tushirish | Hosting, domen, BotFather sozlamalari, haqiqiy mahsulotlarni kiritish, sinov |
 | **7** | To‘lovlar | Payme va Click ulash (merchant shartnoma tuzilgandan keyin) |
 

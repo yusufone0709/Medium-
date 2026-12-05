@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { getBanners, getCategories, getProducts } from '../data/api';
+import { getBanners, getCategories, getProducts, img } from '../data/api';
 import { Logo } from '../components/Logo';
 import { ProductGrid } from '../components/ProductCard';
 import { discountPercent } from '../components/Price';
@@ -56,7 +56,7 @@ export default function Home() {
       >
         {banners.map((b) => (
           <Link key={b.to} to={b.to} className="relative flex h-[440px] w-full flex-none snap-start flex-col justify-end overflow-hidden rounded-md bg-brand p-6 text-white">
-            <img src={b.image} alt="" className="absolute inset-0 size-full object-cover" />
+            <img src={img(b.image)} alt="" className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-b from-transparent from-45% to-ink/75" />
             <div className="relative flex flex-col gap-2.5">
               <div className="text-[11px] font-semibold tracking-[0.24em] uppercase">{L(b.kicker)}</div>

@@ -11,9 +11,18 @@ import OrderPage from './pages/Order';
 import ProductPage from './pages/Product';
 import ProductList from './pages/ProductList';
 import Profile from './pages/Profile';
+import { AdminLayout } from './pages/admin/ui';
+import AdminOrders from './pages/admin/Orders';
+import AdminOrderDetail from './pages/admin/OrderDetail';
+import AdminProducts from './pages/admin/Products';
+import AdminProductEdit from './pages/admin/ProductEdit';
+import AdminStock from './pages/admin/Stock';
+import AdminCategories from './pages/admin/Categories';
+import AdminBanners from './pages/admin/Banners';
+import AdminSettings from './pages/admin/Settings';
 
 /** Pastki menyu ko'rinmaydigan sahifalar */
-const NO_NAV = [/^\/product\//, /^\/checkout/, /^\/order\//];
+const NO_NAV = [/^\/product\//, /^\/checkout/, /^\/order\//, /^\/admin/];
 
 function Layout() {
   const { pathname } = useLocation();
@@ -40,6 +49,17 @@ function Layout() {
           <Route path="/order/:id" element={<OrderPage />} />
           <Route path="/favorites" element={<Favorites />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminOrders />} />
+            <Route path="orders/:id" element={<AdminOrderDetail />} />
+            <Route path="products" element={<AdminProducts />} />
+            <Route path="products/new" element={<AdminProductEdit />} />
+            <Route path="products/:id" element={<AdminProductEdit />} />
+            <Route path="stock" element={<AdminStock />} />
+            <Route path="categories" element={<AdminCategories />} />
+            <Route path="banners" element={<AdminBanners />} />
+            <Route path="settings" element={<AdminSettings />} />
+          </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

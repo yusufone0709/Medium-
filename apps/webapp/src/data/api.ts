@@ -38,8 +38,8 @@ function devUserId() {
   return id;
 }
 
-async function http<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const headers: Record<string, string> = { ...(init.body ? { 'Content-Type': 'application/json' } : {}) };
+export async function http<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const headers: Record<string, string> = { ...(typeof init.body === 'string' ? { 'Content-Type': 'application/json' } : {}) };
   if (tg?.initData) headers.Authorization = `tma ${tg.initData}`;
   else if (import.meta.env.DEV) headers['x-dev-user-id'] = devUserId();
   const res = await fetch(`${API_URL}/api${path}`, { ...init, headers: { ...headers, ...(init.headers as object) } });
@@ -55,7 +55,16 @@ const qs = (q: Record<string, string | boolean | undefined>) => {
   return s ? '?' + s : '';
 };
 
+export interface Me { id: number; firstName: string; phone?: string; isAdmin: boolean }
+
+/** Serverda saqlangan rasm manzilini to'liq manzilga aylantiradi */
+export function img(src?: string) {
+  if (!src) return '';
+  return src.startsWith('/uploads/') && API_URL ? API_URL + src : src;
+}
+
 const server = {
+  getMe: () => http<Me>('/me').catch(() => null),
   getCategories: () => http<Category[]>('/categories'),
   getBanners: () => http<Banner[]>('/banners'),
   getShop: () => http<ShopInfo>('/settings/shop'),
@@ -89,6 +98,7 @@ const readOrders = (): Order[] => {
 };
 
 const mock = {
+  getMe: async (): Promise<Me | null> => null,
   getCategories: async () => categories,
   getBanners: async () => mockBanners,
   getShop: async (): Promise<ShopInfo> => SHOP,
@@ -134,6 +144,7 @@ const mock = {
 
 const impl = USING_MOCK ? mock : server;
 
+export const getMe = impl.getMe;
 export const getCategories = impl.getCategories;
 export const getBanners = impl.getBanners;
 export const getShop = impl.getShop;

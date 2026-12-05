@@ -1,6 +1,7 @@
 import { Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../data/types';
+import { img } from '../data/api';
 import { useT } from '../i18n';
 import { haptic } from '../lib/telegram';
 import { useFavorites } from '../store/favorites';
@@ -14,7 +15,7 @@ export function ProductCard({ p }: { p: Product }) {
   return (
     <Link to={`/product/${p.id}`} className="flex flex-col gap-2">
       <div className="relative aspect-[3/4] overflow-hidden rounded bg-soft">
-        <img src={p.colors[0]?.images[0]} alt={L(p.name)} loading="lazy" className="size-full object-cover" />
+        <img src={img(p.colors[0]?.images[0])} alt={L(p.name)} loading="lazy" className="size-full object-cover" />
         {off > 0 && (
           <span className="absolute top-2 left-2 rounded-sm bg-brand px-1.5 py-1 text-[10px] font-semibold tracking-wide text-white">−{off}%</span>
         )}

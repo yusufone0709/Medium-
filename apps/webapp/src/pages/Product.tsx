@@ -1,7 +1,7 @@
 import { Heart, Minus, Plus, Share2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { getProduct } from '../data/api';
+import { getProduct, img } from '../data/api';
 import { clothingChart, shoeChart } from '../data/sizeCharts';
 import { stockKey } from '../data/types';
 import { useBackButton, MainButton } from '../components/telegramButtons';
@@ -80,7 +80,7 @@ export default function ProductPage() {
           onScroll={(e) => setSlide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.offsetWidth))}
         >
           {color.images.map((src) => (
-            <img key={src} src={src} alt={L(p.name)} className="size-full flex-none snap-start object-cover" />
+            <img key={src} src={img(src)} alt={L(p.name)} className="size-full flex-none snap-start object-cover" />
           ))}
         </div>
         {!isTelegram && (

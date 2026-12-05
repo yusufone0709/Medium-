@@ -143,6 +143,9 @@ model Order {
   paymentStatus PaymentStatus    @default(pending)
   comment       String?
   total         Int
+  /// Adminlar guruhidagi buyurtma xabari (holat o'zgarganda tahrirlanadi)
+  adminChatId    BigInt?
+  adminMessageId Int?
   createdAt     DateTime         @default(now())
   updatedAt     DateTime         @updatedAt
   items         OrderItem[]

@@ -10,7 +10,7 @@ Erkaklar kiyimlari do‘koni MEDIUM uchun Telegram Mini App internet-do‘kon.
 
 ```
 apps/webapp/   ← Telegram Mini App (React + TypeScript + Vite + Tailwind)
-apps/api/      ← Server (Node.js + Fastify + Prisma + PostgreSQL)
+apps/api/      ← Server (Node.js + Fastify + Prisma + PostgreSQL) va Telegram bot (grammY)
 assets/        ← logotip fayllari
 docs/          ← reja va hujjatlar
 ```
@@ -27,7 +27,7 @@ cp .env.example .env        # DATABASE_URL va boshqa sozlamalarni to‘ldiring
 npm install
 npx prisma migrate deploy   # jadvallarni yaratish
 npm run db:seed             # boshlang‘ich kategoriya va mahsulotlar
-npm run dev                 # http://localhost:3000
+npm run dev                 # http://localhost:3000 (BOT_TOKEN berilsa, bot ham shu yerda ishga tushadi)
 npm test                    # testlar (ular bazaga sinov buyurtmalari yozadi — faqat sinov bazasida ishlating)
 ```
 
@@ -46,4 +46,5 @@ npm run dev                                      # serversiz, sinov ma’lumotla
 - ✅ O‘zbek / rus tillari, Telegram tugmalari (MainButton, BackButton), tebranish (haptic)
 - ✅ Server va PostgreSQL baza: katalog, buyurtmalar, ombor hisobi (rang × o‘lcham)
 - ✅ Xavfsizlik: Telegram initData imzosi tekshiriladi, narx faqat bazadan olinadi, oxirgi donani ikki kishi ololmaydi
-- ⏳ Keyingi bosqich (4): Telegram bot — adminlarga yangi buyurtma xabari, mijozga holat xabarlari
+- ✅ Telegram bot: yangi buyurtma adminlar guruhiga tugmalar bilan keladi, holat o‘zgarsa mijozga xabar boradi, BTS trek raqami, bekor qilinganda ombor tiklanadi — sozlash: [docs/02-BOT-SOZLASH.md](docs/02-BOT-SOZLASH.md)
+- ⏳ Keyingi bosqich (5): admin panel — mahsulot, narx, ombor, buyurtmalar va bannerlarni boshqarish

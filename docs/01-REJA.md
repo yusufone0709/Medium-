@@ -147,8 +147,7 @@ Tanlov mezonlari: ishonchli, keng tarqalgan (keyin boshqa dasturchi ham oson dav
 Medium-/
  ├── apps/
  │   ├── webapp/   ← Telegram Mini App (React)
- │   ├── api/      ← Server (Fastify + Prisma)
- │   └── bot/      ← Telegram bot (grammY)
+ │   └── api/      ← Server (Fastify + Prisma) + Telegram bot (grammY) — bitta jarayon, hosting arzonroq
  ├── packages/shared/  ← umumiy turlar (types)
  ├── assets/       ← logotip va brend fayllari
  └── docs/         ← reja va hujjatlar
@@ -188,7 +187,7 @@ Buyurtma berilganda ombor qoldig‘i avtomatik kamayadi; bekor qilinsa — qayta
 | **1** | Dizayn prototipi ✅ | Asosiy ekranlarning interaktiv HTML-maketi (ko‘rib, fikr bildirasiz) |
 | **2** | Frontend asosi ✅ (sinov ma’lumotlari bilan) | Loyiha sozlamalari, brend tizimi, navigatsiya, barcha sahifalar (sinov ma’lumotlari bilan) |
 | **3** | Backend + baza ✅ | Server, PostgreSQL, API, Telegram autentifikatsiya |
-| **4** | Savatcha → Buyurtma | Haqiqiy buyurtma, ombor hisobi, adminlarga bot xabari, mijozga holat xabarlari |
+| **4** | Savatcha → Buyurtma ✅ | Haqiqiy buyurtma, ombor hisobi, adminlarga bot xabari, mijozga holat xabarlari |
 | **5** | Admin panel | Mahsulot/ombor/buyurtma/banner boshqaruvi, rasm yuklash |
 | **6** | Ishga tushirish | Hosting, domen, BotFather sozlamalari, haqiqiy mahsulotlarni kiritish, sinov |
 | **7** | To‘lovlar | Payme va Click ulash (merchant shartnoma tuzilgandan keyin) |

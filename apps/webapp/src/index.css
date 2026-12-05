@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+
+  /* MEDIUM brend ranglari */
+  --color-brand: #3f2320;       /* asosiy shokolad */
+  --color-brand-dark: #2e1917;  /* bosilgan holat */
+  --color-ink: #1e1210;         /* asosiy matn */
+  --color-body: #5c4b48;        /* tavsif matni */
+  --color-muted: #8a7b78;       /* ikkinchi darajali matn */
+  --color-faint: #c4b8b5;       /* o'chirilgan holat */
+  --color-line: #eae4e2;        /* chiziqlar */
+  --color-soft: #f6f3f2;        /* kartochka foni */
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button { cursor: pointer; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 12px); }

@@ -185,8 +185,8 @@ Buyurtma berilganda ombor qoldig‘i avtomatik kamayadi; bekor qilinsa — qayta
 | # | Bosqich | Natija |
 |---|---|---|
 | **0** | Rejalashtirish ✅ | Ushbu hujjat tasdiqlanadi, ochiq savollarga javob |
-| **1** | Dizayn prototipi (hozir) | Asosiy ekranlarning interaktiv HTML-maketi (ko‘rib, fikr bildirasiz) |
-| **2** | Frontend asosi | Loyiha sozlamalari, brend tizimi, navigatsiya, barcha sahifalar (sinov ma’lumotlari bilan) |
+| **1** | Dizayn prototipi ✅ | Asosiy ekranlarning interaktiv HTML-maketi (ko‘rib, fikr bildirasiz) |
+| **2** | Frontend asosi ✅ (sinov ma’lumotlari bilan) | Loyiha sozlamalari, brend tizimi, navigatsiya, barcha sahifalar (sinov ma’lumotlari bilan) |
 | **3** | Backend + baza | Server, PostgreSQL, API, Telegram autentifikatsiya |
 | **4** | Savatcha → Buyurtma | Haqiqiy buyurtma, ombor hisobi, adminlarga bot xabari, mijozga holat xabarlari |
 | **5** | Admin panel | Mahsulot/ombor/buyurtma/banner boshqaruvi, rasm yuklash |
@@ -213,10 +213,12 @@ Har bosqich oxirida siz natijani ko‘rasiz va tasdiqlaysiz, keyin keyingisiga o
 
 **Buyurtma holatlari (BTS hisobga olingan):** `Yangi` → `Tasdiqlandi` → `Tayyorlanmoqda` → `BTS’ga topshirildi` (yoki olib ketishda `Olib ketishga tayyor`) → `Yetkazildi` / `Bekor qilindi`.
 
+| BTS yetkazish narxi | **Mijoz to‘laydi** (BTS tarifi bo‘yicha, pochtada qabul qilishda) |
+| Kategoriyalar | Ustki kiyim, Poyabzal, Kostyumlar, Ko‘ylaklar, Futbolka va polo, Sviter va jemper, Shim va jinsi. **Aksessuarlar yo‘q** |
+| Dizayn maketi | **Tasdiqlandi** |
+
 ### Hali aniqlanadigan narsalar
-1. BTS yetkazish narxini kim to‘laydi — mijozmi (BTS tarifi bo‘yicha), do‘konmi, yoki ma’lum summadan yuqori buyurtmalarga bepulmi?
-2. MEDIUM Yunusobod filialining aniq manzili, mo‘ljali va ish vaqti.
-3. Aniq kategoriyalar ro‘yxati.
+1. MEDIUM Yunusobod do‘konining aniq manzili, mo‘ljali, ish vaqti va aloqa telefoni.
 
 ## 9. Dizayn maketi
 1-bosqich maketi (6 ta ekran: bosh sahifa, mahsulot, savatcha, buyurtma berish, buyurtma holati, admin panel): https://claude.ai/artifact/DLsEHkjZfqZdkfokaMtW5K

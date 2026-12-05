@@ -201,3 +201,11 @@ model Setting {
   key   String @id
   value Json
 }
+
+/// Yuklangan rasmlar (bazada saqlanadi — bepul hostingda disk vaqtinchalik bo'lgani uchun)
+model Image {
+  id        String   @id
+  data      Bytes
+  mime      String
+  createdAt DateTime @default(now())
+}

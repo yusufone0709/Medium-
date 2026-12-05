@@ -1,6 +1,5 @@
 process.env.DEV_AUTH = '1';
 process.env.ADMIN_IDS = '900';
-process.env.UPLOAD_DIR = '/tmp/medium-test-uploads';
 
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';

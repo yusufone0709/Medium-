@@ -2,6 +2,7 @@
 //  • /start — do'konni ochish tugmasi
 //  • yangi buyurtma → adminlar guruhiga kartochka va boshqaruv tugmalari
 //  • holat o'zgarsa → mijozga xabar, guruhdagi kartochka yangilanadi
+import { createHash } from 'node:crypto';
 import { Bot, GrammyError, InlineKeyboard, type Context } from 'grammy';
 import type { BotFullInfo } from 'grammy/types';
 import { prisma } from '../db.js';
@@ -163,8 +164,12 @@ export function attachBotEvents(bot: Bot) {
   });
 }
 
-/** Botni ishga tushiradi (long polling — alohida domen yoki webhook kerak emas) */
-export async function startBot() {
+export const WEBHOOK_PATH = '/telegram/webhook';
+/** Webhook so'rovlari haqiqatan Telegram'dan kelganini tekshirish uchun maxfiy kalit (tokendan hosil qilinadi) */
+export const webhookSecret = (token: string) => createHash('sha256').update('medium-webhook:' + token).digest('hex').slice(0, 48);
+
+/** Botni tayyorlaydi (hali ishga tushirmaydi) */
+export async function setupBot() {
   if (!env.botToken) return null;
   const bot = createBot(env.botToken);
   attachBotEvents(bot);
@@ -176,6 +181,22 @@ export async function startBot() {
       .catch((e) => console.warn('[bot] menu button', e.description ?? e));
   }
   await bot.api.setMyCommands([{ command: 'start', description: 'Do‘konni ochish / Открыть магазин' }]).catch(() => {});
-  bot.start({ allowed_updates: ['message', 'callback_query'], onStart: (me) => console.log(`[bot] @${me.username} ishga tushdi`) });
   return bot;
+}
+
+/**
+ * Botni ishga tushiradi.
+ *  • PUBLIC_URL (yoki Render'da RENDER_EXTERNAL_URL) bo'lsa — webhook: Telegram xabarlarni serverga o'zi yuboradi
+ *    (bepul hostingda "uxlab qolgan" server shu so'rov bilan uyg'onadi).
+ *  • Aks holda — long polling (kompyuterda sinash uchun).
+ */
+export async function launchBot(bot: Bot) {
+  const allowed_updates = ['message', 'callback_query'] as const;
+  if (env.publicUrl) {
+    await bot.api.setWebhook(env.publicUrl + WEBHOOK_PATH, { secret_token: webhookSecret(env.botToken), allowed_updates: [...allowed_updates] });
+    console.log(`[bot] @${bot.botInfo.username} webhook rejimida: ${env.publicUrl}${WEBHOOK_PATH}`);
+  } else {
+    await bot.api.deleteWebhook();
+    bot.start({ allowed_updates: [...allowed_updates], onStart: (me) => console.log(`[bot] @${me.username} ishga tushdi (polling)`) });
+  }
 }

@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
 import { prisma } from '../src/db.js';
-import { attachBotEvents, createBot } from '../src/bot/index.js';
+import { attachBotEvents, createBot, WEBHOOK_PATH, webhookSecret } from '../src/bot/index.js';
 
 type Call = { method: string; payload: Record<string, any> };
 const calls: Call[] = [];
@@ -74,7 +74,7 @@ async function newOrder(deliveryType: 'bts' | 'pickup' = 'bts') {
 }
 
 before(async () => {
-  app = await buildApp({ logger: false });
+  app = await buildApp({ logger: false, bot });
   await prisma.variant.updateMany({ where: { size: '42', color: { code: 'brown', productId: 'p1' } }, data: { stock: 10 } });
 });
 after(async () => {
@@ -84,6 +84,23 @@ after(async () => {
 });
 
 describe('Telegram bot', () => {
+  test('webhook: maxfiy kalitsiz so‘rov rad etiladi, kalit bilan qabul qilinadi', async () => {
+    const update = {
+      update_id: updateId++,
+      message: { message_id: 1, date: 0, text: '/start', entities: [{ type: 'bot_command', offset: 0, length: 6 }],
+        chat: { id: 4242, type: 'private', first_name: 'W' }, from: { id: 4242, is_bot: false, first_name: 'W' } },
+    };
+    const bad = await app.inject({ method: 'POST', url: WEBHOOK_PATH, payload: update, headers: { 'x-telegram-bot-api-secret-token': 'wrong' } });
+    assert.equal(bad.statusCode, 401);
+    assert.equal(sentTo(4242, /MEDIUM/), undefined);
+    const ok = await app.inject({
+      method: 'POST', url: WEBHOOK_PATH, payload: update,
+      headers: { 'x-telegram-bot-api-secret-token': webhookSecret(process.env.BOT_TOKEN!) },
+    });
+    assert.equal(ok.statusCode, 200);
+    assert.ok(sentTo(4242, /MEDIUM/));
+  });
+
   test('/start — do‘konni ochish tugmasi', async () => {
     await bot.handleUpdate({
       update_id: updateId++,
